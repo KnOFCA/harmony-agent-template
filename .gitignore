@@ -1,0 +1,15 @@
+# Generated artifacts and local configuration
+build/
+node_modules/
+oh_modules/
+.hvigor/
+.idea/
+local.properties
+.env
+.env.*
+!.env.example
+*.p12
+*.p7b
+*.cer
+*.key
+*.log
