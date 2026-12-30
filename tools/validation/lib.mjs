@@ -6,17 +6,30 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+export function gitlinks(root, dir = '.') {
+  if (!fs.existsSync(path.join(root,'.git'))) return new Set();
+  try {
+    const index = execFileSync('git',['--literal-pathspecs','ls-files','--stage','-z','--',dir],{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024});
+    return new Set(index.split('\0').filter(s => s.startsWith('160000 ')).map(s => s.slice(s.indexOf('\t')+1)));
+  } catch (err) {
+    if (err.code === 'ENOENT') return new Set();
+    throw err;
+  }
+}
 
 export const SKIP_DIRS = new Set(['.git', 'node_modules', 'build', '.codeartsdoer']);
 
 /** 递归收集仓库内的 Markdown 文件（相对 root 的 POSIX 路径）。 */
-export function collectMarkdown(root, dir = '.') {
+export function collectMarkdown(root, dir = '.', boundaries = gitlinks(root,dir)) {
   const abs = path.resolve(root, dir);
   const out = [];
   for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (SKIP_DIRS.has(entry.name)) continue;
-      out.push(...collectMarkdown(root, path.posix.join(dir, entry.name)));
+      const child = path.posix.join(dir, entry.name);
+      if (!boundaries.has(child)) out.push(...collectMarkdown(root, child, boundaries));
     } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
       out.push(path.posix.normalize(path.posix.join(dir, entry.name)));
     }

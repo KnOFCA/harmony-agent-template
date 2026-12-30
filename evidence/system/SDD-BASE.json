@@ -1,0 +1,11 @@
+{
+  "criteria": "SYS-I 至 SYS-L",
+  "status": "PASS",
+  "workspace_revision": "ea071776371a099b81d63f9a21d27b618860ed01a70e0eede3ccdd5f5576a7f3",
+  "artifacts": [
+    {
+      "path": "evidence/system/SDD-BASE.md",
+      "sha256": "3152cc53934264ba8146f7420399ca2b6b4bf5c868a54b474f03b1211ff844cf"
+    }
+  ]
+}

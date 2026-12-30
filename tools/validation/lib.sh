@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/validation/lib.sh —— 验证器公共库（source 使用，不直接执行）
 #
-# 设计约束（见 docs/migration/SDD_ARCHITECTURE_MIGRATION.md §8）：
+# 设计约束：
 #   1. 缺失输入绝不等于 PASS。必需的受版本控制的输入缺失 → FAIL；
 #      环境 / 外部工具 / 未入库暂存区缺失 → BLOCKED。
 #   2. 本库只做判定与计数，不吞错误。
@@ -36,11 +36,11 @@ sdd_note() {
 
 # 受版本控制的必需输入：缺失即 FAIL（仓库缺陷）。
 sdd_require_path() {
-  if [ -e "$1" ]; then
+  if [ -f "$1" ] && [ -s "$1" ]; then
     sdd_ok "input present: $1"
     return 0
   fi
-  sdd_fail "MISSING INPUT (tracked path absent): $1"
+  sdd_fail "MISSING INPUT (tracked file absent or empty): $1"
   return 1
 }
 

@@ -37,3 +37,7 @@ python tools/harmony/harmony_build.py --project '<project-path>' --deveco '<deve
 - 驱动输出到控制台，不自动生成归档日志或证据清单；由调用方保存。
 
 `templates/` 保留 Hvigor 与构建配置参考，不是完整应用。版本基线见 [工具链](../../docs/TOOLCHAIN.md)。
+
+## 作为可选工程接入
+
+采用 Stage、ArkTS 或 ArkTS + C++ 的项目按[工具链](../../docs/TOOLCHAIN.md)和[远程构建手册](../../docs/workflow/remote-build/WORKFLOW.md)准备工程。项目配置的 projectFiles 选择本说明、驱动、工具链及构建手册。其他技术栈使用其自身清单，治理核心不调用本驱动。

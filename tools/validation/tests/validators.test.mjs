@@ -1,6 +1,6 @@
 // tools/validation/tests/validators.test.mjs —— 验证器自测
 //
-// 覆盖要求（见 docs/migration/SDD_ARCHITECTURE_MIGRATION.md §10）：
+// 覆盖要求：
 //   valid input        → PASS
 //   invalid input      → FAIL
 //   missing file       → FAIL / BLOCKED
@@ -20,14 +20,14 @@ import { lintRepo } from '../../sdd/lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..');
-const TMP_ROOT = path.join(ROOT, 'build', 'sdd-test-tmp');
+fs.mkdirSync(path.join(ROOT, 'build'), { recursive: true });
+const TMP_ROOT = fs.mkdtempSync(path.join(ROOT, 'build', 'sdd-test-'));
 const BASH = process.env.SDD_BASH || 'bash';
 
 let counter = 0;
 function makeTmpDir() {
   counter += 1;
   const dir = path.join(TMP_ROOT, `case-${process.pid}-${counter}`);
-  fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
@@ -54,7 +54,7 @@ approver: null
 approval_date: null
 approval_evidence: null
 implementation_status: Complete
-validation_status: PASS
+validation_status: NotRun
 release_status: NotAccepted
 canonical_spec: specs/process/demo/spec.md
 requirements_version: 1
@@ -79,17 +79,25 @@ total_fields: 17
   write(dir, 'specs/process/demo/design.md', '# Demo design\n\n本设计实现 DEMO-FEAT-REQ-001。\n');
   write(dir, 'specs/process/demo/tasks.md', '# Demo tasks\n\n| 任务 | 规格 |\n|---|---|\n| DEMO-FEAT-TASK-001 | DEMO-FEAT-REQ-001 |\n');
   write(dir, 'specs/process/demo/test-plan.md', '# Demo test plan\n\n| 测试 | 规格 |\n|---|---|\n| DEMO-FEAT-TEST-001 | DEMO-FEAT-AC-001 |\n');
-  write(dir, 'specs/process/demo/validation.md', '# Demo validation\n\n结果：PASS（DEMO-FEAT-AC-001）。\n');
+  write(dir, 'specs/process/demo/validation.md', '# Demo validation\n\n未运行（DEMO-FEAT-AC-001）。\n');
   write(
     dir,
     'docs/migration/SDD_ARCHITECTURE_MIGRATION.md',
     '# Migration\n\n| Legacy ID | Canonical ID |\n|---|---|\n| FEAT-999 | DEMO-FEAT |\n',
   );
+  for (const file of ['SPEC.md', 'specs/README.md', 'evidence/README.md']) write(dir, file, '# Fixture');
+  fs.cpSync(path.join(ROOT, 'specs/_template'), path.join(dir, 'specs/_template'), { recursive: true });
   return dir;
 }
 
 function checksFor(root) {
-  return lintRepo(root).violations.map((v) => v.check);
+  const base = process.env.SDD_BASE;
+  try {
+    delete process.env.SDD_BASE; // Synthetic fixture has no Git history.
+    return lintRepo(root).violations.map((v) => v.check);
+  } finally {
+    if (base !== undefined) process.env.SDD_BASE = base;
+  }
 }
 
 test('checkLinks: valid input passes', () => {
@@ -129,6 +137,13 @@ test('lint: valid fixture has no violations', () => {
   assert.deepEqual(checksFor(dir), []);
 });
 
+test('legacy AC-first mapping resolves TEST definitions', () => {
+  const dir = fixture();
+  write(dir, 'specs/process/demo/test-plan.md',
+    '| DEMO-FEAT-AC-001 | DEMO-FEAT-REQ-001 | DEMO-FEAT-TEST-001 |\n| DEMO-FEAT-TEST-001 | DEMO-FEAT-REQ-001 |');
+  assert.deepEqual(checksFor(dir), []);
+});
+
 test('lint: invalid status is rejected', () => {
   const dir = fixture();
   const p = path.join(dir, 'specs/process/demo/spec.md');
@@ -158,8 +173,7 @@ test('lint: forged Approved without approver is rejected', () => {
 });
 
 test('lint: duplicate canonical ID is rejected', () => {
-  // 同一文件内的重复出现视为映射/引用表（例如 §7 可追溯性表重复列出 requirement ID），
-  // 只有跨 feature 文件的重复定义才是冲突。
+  // 旧布局保留映射表，跨文件定义仍须唯一。
   const dir = fixture();
   write(
     dir,

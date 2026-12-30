@@ -36,6 +36,6 @@ if (asJson) {
   );
 }
 
-if (result.missingInputs.length > 0) process.exit(2);
 if (result.broken.length > 0) process.exit(1);
+if (result.missingInputs.length > 0) process.exit(2);
 process.exit(0);

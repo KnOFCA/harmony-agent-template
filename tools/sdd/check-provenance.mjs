@@ -7,7 +7,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const git = spawnSync('git', ['--version'], { encoding: 'utf8' });
 if (git.error) { console.error('BLOCKED: git unavailable'); process.exit(2); }
 const result = lintRepo(root);
-const failures = result.violations.filter(v => v.check === 'C6-provenance');
+const failures = result.violations.filter(v =>
+  ['C6-provenance','config','system','C1-metadata','C1-approval','C1-status'].includes(v.check));
 for (const v of failures) console.error(`FAIL ${v.file}: ${v.message}`);
 console.log(`Evidence manifests=${result.stats.manifests}; failures=${failures.length}`);
 if (!result.stats.manifests) console.log('INFO: no evidence yet; no application validation claimed.');

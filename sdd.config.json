@@ -1,0 +1,10 @@
+{
+  "L3": "delegated",
+  "L4": "delegated",
+  "projectFiles": [
+    "docs/TOOLCHAIN.md",
+    "docs/workflow/remote-build/WORKFLOW.md",
+    "tools/harmony/harmony_build.py",
+    "tools/harmony/README.md"
+  ]
+}
