@@ -1,6 +1,6 @@
 # SDD 工程模板
 
-核心使用 Node.js、Git 和 Bash。新项目用根配置 projectFiles 声明技术栈必需文件，通用项目可用空数组。已有项目移除必需文件仍按原策略复核。本仓库保留已启用的[可选工程示例](tools/harmony/README.md)，治理检查无需应用 SDK。
+核心使用 Node.js、Git 和 Bash。新项目用根配置 projectFiles 声明技术栈必需文件，通用项目可用空数组。已有项目移除必需文件仍按原策略复核。默认启用 HarmonyOS [可选工程示例](tools/harmony/README.md)，治理检查无需应用 SDK。
 
 ## 创建首个功能
 
@@ -41,4 +41,3 @@ Node.js 与 Git 需在 PATH 中。
 | 三领域规格及五件套 | [specs](specs/README.md) |
 | 架构决策 / 变更 | [ADR](docs/adr/README.md) / [CHANGELOG](docs/changes/CHANGELOG.md) |
 | 治理工具 / 验证库 | [SDD](tools/sdd/README.md) / [validation](tools/validation/README.md) |
-| 提取范围与适配说明 | [EXTRACTION](docs/EXTRACTION.md) |

@@ -3,7 +3,7 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.." || exit 1
 source tools/validation/lib.sh
 for file in AGENTS.md agent.md CONTRIBUTING.md README.md SPEC.md DESIGN.md TASKS.md TEST_PLAN.md VALIDATION.md \
-  .gitignore .gitattributes docs/EXTRACTION.md docs/adr/README.md \
+  .gitignore .gitattributes docs/adr/README.md \
   docs/changes/CHANGELOG.md docs/migration/SDD_ARCHITECTURE_MIGRATION.md \
   specs/README.md \
   specs/product/README.md specs/engineering/README.md specs/process/README.md \

@@ -1,6 +1,6 @@
 # HarmonyOS 构建工具
 
-[harmony_build.py](harmony_build.py) 为用户提供的原始脚本，按字节原样保存。仅依赖 Python 标准库；建议 Python 3.9+。实际构建还需要 DevEco Studio 的 JBR、SDK、Node、OHPM、Hvigor 及真实 HarmonyOS 工程。
+[harmony_build.py](harmony_build.py) 仅依赖 Python 标准库；建议 Python 3.9+。实际构建还需要 DevEco Studio 的 JBR、SDK、Node、OHPM、Hvigor 及真实 HarmonyOS 工程。
 
 ## 使用
 

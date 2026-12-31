@@ -1,14 +1,14 @@
 # HarmonyOS 实现工具链
 
-本文件保留源项目工具选择和历史配置基线，不宣称是最新版本，也不代表本机已安装或通过验证。
+以下版本用于配置示例。使用前请核对本机工具链并验证目标设备兼容性。
 
-| 层次 | 工具 / 原基线 | 用途 |
+| 层次 | 工具 / 示例版本 | 用途 |
 |---|---|---|
 | 应用 | HarmonyOS Stage、ArkTS、ArkUI | 应用生命周期与 UI |
-| IDE / SDK | DevEco Studio 6.1.1.300、HarmonyOS 6.1.1 / API 24 | 原项目构建环境 |
-| 工程兼容配置 | compatibleSdkVersion 5.0.0(12)、targetSdkVersion 6.1.1(24) | 历史配置，实际兼容性须重新验证 |
+| IDE / SDK | DevEco Studio 6.1.1.300、HarmonyOS 6.1.1 / API 24 | 应用构建环境 |
+| 工程兼容配置 | compatibleSdkVersion 5.0.0(12)、targetSdkVersion 6.1.1(24) | 示例配置，实际兼容性须重新验证 |
 | 构建 | DevEco 附带 JBR、Node、OHPM、Hvigor；modelVersion 6.0.0 | 依赖安装及 assembleHap |
-| 驱动 | Python 3.9+、[harmony_build.py](../tools/harmony/harmony_build.py) | 已包含用户提供的驱动，仅使用 Python 标准库；工具链发现、OHPM 安装、Hvigor 构建 |
+| 驱动 | Python 3.9+、[harmony_build.py](../tools/harmony/harmony_build.py) | 仅使用 Python 标准库；工具链发现、OHPM 安装、Hvigor 构建 |
 | 同步 | Git、OpenSSH、SSH config / 可选 ProxyJump | 源码通过版本库同步 |
 | 回传 | SCP | 产物和日志回传 |
 | 远端 Shell | Windows PowerShell、UTF-16LE Base64 EncodedCommand | 避免多层命令转义 |

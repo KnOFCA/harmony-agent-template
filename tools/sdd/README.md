@@ -11,8 +11,8 @@ CI 可直接运行完整命令并透传退出码。0 PASS，1 FAIL，2 BLOCKED�
 | `--level L2 specs/product/feature-name` | 目标有效规格、局部映射、链接、审批策略和已关联证据，另跑契约回归 |
 | `--level L3 specs/product/feature-name` | 同上，用作实施前门禁。新功能先用 new-feature.mjs 生成并完成审查 |
 | `--accept specs/product/feature-name` | 另要求项目输入完整、当前验证 PASS 与证据齐全，功能或父任务 BLOCKED 返回 2。不写产品验收状态 |
-| `--system SDD-AUDIT` | L4 实施前用实际根任务 ID 检查任务、委托及适用批准 |
-| `--level L4 --system SDD-AUDIT` | 指定任务的完整检查，包含系统门禁和全部工具回归。DOING 或 BLOCKED 仍只表示进行中或受阻 |
+| `--system <ID>` | L4 实施前用实际根任务 ID 检查任务、委托及适用批准 |
+| `--level L4 --system <ID>` | 指定任务的完整检查，包含系统门禁和全部工具回归。DOING 或 BLOCKED 仍只表示进行中或受阻 |
 | `--deliver <功能目录>` | 完整检查并核对目标 PASS，L4 要求系统 DONE |
 | `--deliver --system <ID>` | 完整检查并核对系统 DONE 和关联功能 PASS |
 | `--fast` | 全仓 lint、Markdown、证据、工具测试与必需文件 |
