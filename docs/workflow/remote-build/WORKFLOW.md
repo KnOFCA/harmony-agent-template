@@ -70,4 +70,4 @@ Get-FileHash -LiteralPath '<local-artifact-file>' -Algorithm SHA256
 ## 6. 恢复与记录
 
 恢复实际修改的现场，比较 HEAD、分支、工作区状态、原有文件内容与必要哈希，不能只比较 git status。不要运行无范围限制的清理命令。
-将环境、源码提交、工具版本、命令、退出码、输出摘要、哈希、恢复确认写入功能 validation.md 与 [evidence](../../../evidence/README.md)。失败分类沿用开发协议；未签名构建、设备运行、产品验收分别记录。
+将环境、源码提交、工具版本、命令、退出码、输出摘要、哈希、恢复确认脱敏后写入 .sdd/<任务名>/build.md。失败分类沿用[开发协议](../../../AGENTS.md)。未签名构建、设备运行、产品验收分别记录。

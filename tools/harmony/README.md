@@ -40,4 +40,4 @@ python tools/harmony/harmony_build.py --project '<project-path>' --deveco '<deve
 
 ## 作为可选工程接入
 
-采用 Stage、ArkTS 或 ArkTS + C++ 的项目按[工具链](../../docs/TOOLCHAIN.md)和[远程构建手册](../../docs/workflow/remote-build/WORKFLOW.md)准备工程。项目配置的 projectFiles 选择本说明、驱动、工具链及构建手册。其他技术栈使用其自身清单，治理核心不调用本驱动。
+采用 Stage、ArkTS 或 ArkTS + C++ 的项目按[工具链](../../docs/TOOLCHAIN.md)和[远程构建手册](../../docs/workflow/remote-build/WORKFLOW.md)准备工程。仅在任务卡明确配置时运行驱动。
